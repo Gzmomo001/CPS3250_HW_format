@@ -1,0 +1,18 @@
+# LaTeX temporary files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.pdf
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.toc
+*.out
+*.lot
+*.lof
+
+# VS Code
+# .vscode/

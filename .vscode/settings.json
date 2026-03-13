@@ -1,0 +1,47 @@
+{
+    // 1. Define compilation tool: Use Podman
+    "latex-workshop.latex.tools": [
+        {
+            "name": "podman-latexmk",
+            "command": "podman",
+            "args": [
+                "run",
+                "--rm",               // Automatically remove container after build
+                "-i",                 // Interactive mode to capture output
+                
+                // --- Permissions and Path Settings ---
+                "-v", "%DIR%:/workspace:z", // Mount current directory
+                "-w", "/workspace",   // Set working directory
+                
+                // --- Image ---
+                "docker.io/texlive/texlive:latest-full",
+                
+                // --- Actual command running inside the container ---
+                "latexmk",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=.",
+            ],
+            "env": {}
+        }
+    ],
+
+    // 2. Define recipes: Bundle tools into a workflow
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "Podman Compile",
+            "tools": [
+                "podman-latexmk"
+            ]
+        }
+    ],
+
+    // 3. Set default compilation recipe
+    "latex-workshop.latex.recipe.default": "Podman Compile",
+
+    // 4. Build and View settings
+    "latex-workshop.latex.autoBuild.run": "onSave", // Automatically build on save
+    "latex-workshop.view.pdf.viewer": "tab"         // Preview PDF in a VS Code tab
+}

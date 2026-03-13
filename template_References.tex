@@ -1,0 +1,30 @@
+\documentclass[12pt]{article}
+
+% --- Essential Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath} % Times New Roman
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+
+% --- Bibliography Setup ---
+% Using biblatex with IEEE style
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+% --- Reference Heading (Heading 3) ---
+\titleformat{\section}
+  {\normalfont\fontsize{12pt}{14pt}\bfseries}
+  {}{0pt}{}
+
+\begin{document}
+
+\section{References}
+
+% This command includes all entries from references.bib without needing in-text citations
+\nocite{*}
+
+% Print the bibliography without the default "References" title (since we added it above)
+\printbibliography[heading=none]
+
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[12pt]{article}
+
+% --- Essential Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath} % Times New Roman font
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+
+% --- Color Definitions ---
+\definecolor{myblue}{RGB}{0, 102, 204}
+
+% --- Header Styling (Heading 1) ---
+% Custom command for the blue header block
+\newcommand{\assignmentheader}[4]{
+    \begin{center}
+        \textcolor{myblue}{\fontsize{16pt}{19pt}\selectfont\bfseries #1} \\ % Name
+        \textcolor{myblue}{\fontsize{16pt}{19pt}\selectfont\bfseries #2} \\ % Student Number
+        \textcolor{myblue}{\fontsize{16pt}{19pt}\selectfont\bfseries #3} \\ % Course Details
+        \textcolor{myblue}{\fontsize{16pt}{19pt}\selectfont\bfseries #4}    % Date
+    \end{center}
+    \noindent\textcolor{myblue}{\rule{\textwidth}{1pt}}
+    \vspace{1em}
+}
+
+% --- Question Styling (Heading 2) ---
+\titleformat{\section}
+  {\color{myblue}\normalfont\fontsize{14pt}{17pt}\bfseries}
+  {}{0pt}{}
+
+% --- Custom Citation Command ---
+% Since references are in a separate file, we use a simple bracketed number
+\newcommand{\mycite}[1]{\textbf{[#1]}}
+
+\begin{document}
+
+% --- HEADING 1: Header Information ---
+% Usage: \assignmentheader{Name}{Student Number}{Course Details}{Date}
+\assignmentheader{Your Name}{Student Number}{Assignment-X CPSXXXX*WXX Dr. Rashid Sangi}{DD/MM/YY}
+
+% --- HEADING 2: Questions ---
+\section{Question 1: Enter your first question here?}
+
+% --- Normal Text: Answer ---
+% Note: Each answer must be at least 5 lines long.
+Your answer starts here in normal black text. Ensure that you provide a detailed explanation that spans at least five lines to meet the assignment requirements. You can discuss the theoretical background, implementation details, or specific examples relevant to the question \mycite{1}. 
+
+% --- Visuals ---
+% Place diagrams directly under the question/answer
+% \begin{figure}[ht]
+%    \centering
+%    \includegraphics[width=0.5\textwidth]{placeholder.png}
+%    \caption{Description of the diagram}
+% \end{figure}
+
+\section{Question 2: Enter your second question here?}
+
+When your answer includes several distinct points, use a list format as shown below \mycite{2}:
+\begin{itemize}[noitemsep]
+    \item First important point regarding the topic.
+    \item Second relevant detail or observation.
+    \item Third conclusion based on the analysis.
+\end{itemize}
+
+This is the continued text for the second answer to ensure it meets the minimum length requirement. Be thorough in your explanations and always link back to your references found in the separate document.
+
+\end{document}
